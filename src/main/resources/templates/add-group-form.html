@@ -1,0 +1,25 @@
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Add Academic Group</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css"
+          rel="stylesheet" crossorigin="anonymous">
+</head>
+<body>
+<div class="container">
+    <h3>Add New Academic Group</h3>
+    <hr/>
+
+    <form th:action="@{/savegroup}" th:object="${group}" method="POST">
+
+        <input type="text" th:field="*{groupName}" class="form-control col-4 mb-4" placeholder="Enter Group Name (e.g. IVT-21)"/>
+
+        <input type="text" th:field="*{curator}" class="form-control col-4 mb-4" placeholder="Enter Curator Name"/>
+
+        <button type="submit" class="btn btn-primary col-2">Save</button>
+        <input type="hidden" th:field="*{id}"/>
+    </form>
+    <hr/>
+    <a th:href="@{/listGroups}">Back to Groups list</a>
+</div>
+</body>
+</html>
